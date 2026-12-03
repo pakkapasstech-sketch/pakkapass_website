@@ -612,20 +612,29 @@ function DownloadCTA() {
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5" /> Exclusively on Google Play — Free to start
+                <Sparkles className="h-3.5 w-3.5" /> On Android & Windows — Free to start
               </span>
               <h2 className="mt-4 text-3xl font-extrabold leading-tight md:text-5xl">
                 Download PakkaPass and start scoring higher.
               </h2>
               <p className="mt-4 max-w-lg text-white/85 md:text-lg">
-                Join thousands of Class 10, 11 and 12 students already learning smarter with PakkaPass on Android.
+                Join thousands of Class 10, 11 and 12 students already learning smarter with PakkaPass — on Android, and now on your Windows desktop.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <StoreBadge />
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80 bg-white/10 px-3.5 py-2 rounded-xl backdrop-blur-xs">
-                  <Smartphone className="h-4 w-4" /> Built for Android phones & tablets
-                </span>
+                <WindowsBadge />
               </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 bg-white/10 px-3.5 py-2 rounded-xl backdrop-blur-xs">
+                <Smartphone className="h-4 w-4" /> Android phones &amp; tablets · Windows 10 &amp; 11 PCs
+              </span>
+              <p className="mt-3 flex items-start gap-1.5 max-w-md text-[11px] leading-relaxed text-white/70">
+                <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" />
+                <span>
+                  Windows may show a blue &ldquo;Windows protected your PC&rdquo; notice for new
+                  apps — PakkaPass is safe. Just click <strong className="font-semibold text-white/90">More info</strong> →{" "}
+                  <strong className="font-semibold text-white/90">Run anyway</strong> to install.
+                </span>
+              </p>
             </div>
             <div className="relative hidden justify-center lg:flex">
               <div className="animate-float">
@@ -655,6 +664,32 @@ function StoreBadge() {
           GET IT ON
         </div>
         <div className="text-base font-bold leading-tight">Google Play</div>
+      </div>
+    </a>
+  );
+}
+
+// Installer download. The file is served from the site's own public/ folder
+// (public/PakkaPass-Setup.exe), so this works on Vercel or any host without a
+// separate storage bucket. To move it to a CDN later (S3/CloudFront, Cloudflare
+// R2), just change this to the full hosted URL. See desktop/DISTRIBUTION.md.
+const WINDOWS_DOWNLOAD_URL = "/PakkaPass-Setup.exe";
+
+function WindowsBadge() {
+  return (
+    <a
+      href={WINDOWS_DOWNLOAD_URL}
+      download
+      className="inline-flex items-center gap-3 rounded-2xl bg-black/90 px-6 py-3.5 text-left text-white shadow-elev transition-transform hover:scale-[1.04]"
+    >
+      <svg viewBox="0 0 24 24" className="h-7 w-7 text-white" fill="currentColor" aria-hidden="true">
+        <path d="M0 3.45 9.75 2.1v9.45H0zM10.95 1.94 24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.55zM10.95 12.6H24V24l-13.05-1.85z" />
+      </svg>
+      <div>
+        <div className="text-[10px] uppercase tracking-wider opacity-80">
+          DOWNLOAD FOR
+        </div>
+        <div className="text-base font-bold leading-tight">Windows 10 &amp; 11</div>
       </div>
     </a>
   );
