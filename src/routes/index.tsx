@@ -676,7 +676,7 @@ function StoreBadge() {
 // the repo lightweight. To publish a new build, upload the installer to a new
 // release and bump this URL.
 const WINDOWS_DOWNLOAD_URL =
-  "https://github.com/pakkapasstech-sketch/pakkapass_website/releases/download/desktop-v1.0.1/PakkaPass-Setup.exe";
+  "https://github.com/pakkapasstech-sketch/pakkapass_website/releases/download/desktop-v1.0.2/PakkaPass-Setup.exe";
 
 function WindowsBadge() {
   return (
