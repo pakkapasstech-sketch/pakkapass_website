@@ -671,9 +671,12 @@ function StoreBadge() {
 
 // Installer download. The file is served from the site's own public/ folder
 // (public/PakkaPass-Setup.exe), so this works on Vercel or any host without a
-// separate storage bucket. To move it to a CDN later (S3/CloudFront, Cloudflare
-// R2), just change this to the full hosted URL. See desktop/DISTRIBUTION.md.
-const WINDOWS_DOWNLOAD_URL = "/PakkaPass-Setup.exe";
+// hosted as a GitHub release asset (served over GitHub's CDN with a
+// Content-Disposition: attachment header, so it downloads directly) to keep
+// the repo lightweight. To publish a new build, upload the installer to a new
+// release and bump this URL.
+const WINDOWS_DOWNLOAD_URL =
+  "https://github.com/pakkapasstech-sketch/pakkapass_website/releases/download/desktop-v1.0.0/PakkaPass-Setup.exe";
 
 function WindowsBadge() {
   return (
